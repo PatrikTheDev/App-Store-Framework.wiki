@@ -60,4 +60,55 @@ Now we should start adding some content to it! First, we have to wrap everything
 </div>
 ```
 You can now start adding content to it, in this example I added an h1 that will be on the lower part of the card.
-Also note that if you want your card to be openable, you have to add the ```card-trigger``` class to the content (already done in this example)
+Also note that if you want your card to be openable, you have to add the ```card-trigger``` class to the content (already done in this example). Now the card opens when you click on the content (it is binded in cards-open.js).
+But as you might see, you can't close it. So we will add a close button:
+
+```
+<div class="close hidden"><i class="fas fa-times"></i></div>
+```
+_Tip: put it above the content in the HTML, but it shouldn't matter much_
+
+Now it looks kinda weird because the bottom-bar is missing, so let's add it: 
+
+```
+<div class="bottom-bar" app="alien">
+   <div class="app-icon-wrapper app-icon-bottom-bar"></div>
+   <h5 class="bottom-text-bar grey-text-lighter app-name"></h5>
+   <p class="bottom-subtitle-bar subtitle grey-text-lighter"></p>
+   <div class="btn-download btn-download-card"></div>
+</div>
+```
+Now you can see some interesting things, for example a new attribute called ```app```. Same as with cards, you have to create a JSON file in ```depictions/```, it works the exact same way.
+
+Example of the JSON:
+
+```
+{
+    "appName": "Alien: Blackout",
+    "description": [
+        {
+            "markdown": "A game, that might not even be good, but is paid and costs $4.99",
+            "class": "DepictionMarkdownView"
+        }
+    ],
+    "icon": "img/246x0w.jpg",
+    "subtitle": "Space Survival Horror",
+    "price": "$4.99",
+    "location": "img/246x0w.jpg",
+    "tint": "rgba(79,124,44, 0.8)",
+    "textTint": "white",
+    "tint2": "rgba(31, 0, 0, 0.5)",
+    "textTint2": "rgb(79, 124, 44)",
+    "rating": 4,
+    "numberOfRatings": 1,
+    "screenshots": [
+        "https://cdn57.androidauthority.net/wp-content/uploads/2019/01/alien-blackout-5.jpg", "https://sm.ign.com/ign_cz/screenshot/default/2018-11-1-mendel-announcement-screenshots-1242x2208-final-po_tkks.jpg", "https://www.playoholic.com/wp-content/uploads/2019/01/Alien-Blackout.jpg"
+    ],
+    "hasHeaderPhoto": true,
+    "headerPhoto": "screenshots/alien/headerPhoto.jpg"
+}
+```
+_Note: the header photo doesn't do anything **yet**, I have to implement it_
+
+As you can see, there is now a bottom bar with an app, subtitle, icon and buy button.
+When you click on the buy button, nothing will happen, because we don't have pay-now setup yet. We will get to it later. Let's continue. When you open the card you might
