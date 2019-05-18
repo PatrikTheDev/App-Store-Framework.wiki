@@ -46,6 +46,17 @@ Example of the JSON:
     "textTint2": "rgb(79, 124, 44)"
 }
 ```
+_Small note: the tints don't do anything **yet**, I have to implement it_
 This will get you this result (note that this screenshot was taken next to other cards):
 
 ![](https://i.imgur.com/IdHPFikl.png)
+
+Now we should start adding some content to it! First, we have to wrap everything except bottom bar to be in a wrapper called `content` 
+
+```
+<div class="content card-trigger">
+   <h1 class="grey-text-lighter lower title" card="alien"></h1>
+</div>
+```
+You can now start adding content to it, in this example I added an h1 that will be on the lower part of the card.
+Also note that if you want your card to be openable, you have to add the ```card-trigger``` class to the content (already done in this example)
