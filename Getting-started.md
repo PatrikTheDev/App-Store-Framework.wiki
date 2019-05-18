@@ -46,3 +46,6 @@ Example of the JSON:
     "textTint2": "rgb(79, 124, 44)"
 }
 ```
+This will get you this result (note that this screenshot was taken next to other cards):
+
+![](https://i.imgur.com/IdHPFikl.png)
