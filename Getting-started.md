@@ -111,4 +111,11 @@ Example of the JSON:
 _Note: the header photo doesn't do anything **yet**, I have to implement it_
 
 As you can see, there is now a bottom bar with an app, subtitle, icon and buy button.
-When you click on the buy button, nothing will happen, because we don't have pay-now setup yet. We will get to it later. Let's continue. When you open the card you might
+When you click on the buy button, nothing will happen, because we don't have pay-now setup yet. We will get to it later. Let's continue. When you open the card you might see that something is missing, and you would be right. We are missing the description, so let's add it:
+
+```
+<div class="description-page" app="alien">
+   <div class="container">
+   <p class="description card-description" app="alien"></p>
+</div>
+```
