@@ -47,6 +47,7 @@ Example of the JSON:
 }
 ```
 _Small note: the tints don't do anything **yet**, I have to implement it_
+
 This will get you this result (note that this screenshot was taken next to other cards):
 
 ![](https://i.imgur.com/IdHPFikl.png)
