@@ -28,22 +28,27 @@ Example of the JSON:
 
 ```
 {
-    "title": "<b>GAME <br> OF THE <br> DAY</b>",
+    "title": "Bringing Coders Together",
     "description": [
         {
-            "markdown": "A game, that might not even be good, but is paid and costs $4.99",
+            "markdown": "**The best thing** about playing games in iMessages? Bantering between turns. Wheter it's bowling or battleships, here's how to add some friendly competition to your chat threads.",
             "class": "DepictionMarkdownView"
         }
     ],
-    "background": "img/Vetřelci-cover.jpg",
-    "subtitle": null,
+    "background": "url(resources/backgrounds/cards/unsplash.jpg)",
+    "subtitle": "APP CULTURE",
+    "containsApps": [
+        "yt"
+    ],
+    "bottomText": "Tap to meet the two teens behind Patrik's vibrant coding community.",
     "minHeight": 400,
-    "containsApps": [],
-    "location": "img/246x0w.jpg",
     "tint": "rgba(79,124,44, 0.8)",
     "textTint": "white",
     "tint2": "rgba(31, 0, 0, 0.5)",
-    "textTint2": "rgb(79, 124, 44)"
+    "textTint2": "rgb(79, 124, 44)",
+    "screenshots": [
+        "img/electra-back.png", "img/electra-back.png", "img/electra-back.png", "img/electra-back.png"
+    ]
 }
 ```
 _Small note: the tints don't do anything **yet**, I have to implement it_
@@ -72,9 +77,11 @@ Now it looks kinda weird because the bottom-bar is missing, so let's add it:
 
 ```
 <div class="bottom-bar" app="alien">
-   <div class="app-icon-wrapper app-icon-bottom-bar"></div>
-   <h5 class="bottom-text-bar grey-text-lighter app-name"></h5>
-   <p class="bottom-subtitle-bar subtitle grey-text-lighter"></p>
+   <div class="app-icon-wrapper app-icon-bottom-bar app-trigger"></div>
+   <div class="app-details">
+      <h5 class="app-name app-trigger"></h5>
+      <p class="subtitle app-trigger"></p>
+   </div>
    <div class="btn-download btn-download-card"></div>
 </div>
 ```
@@ -108,14 +115,15 @@ Example of the JSON:
     "headerPhoto": "screenshots/alien/headerPhoto.jpg"
 }
 ```
-_Note: the header photo doesn't do anything **yet**, I have to implement it_
-
 As you can see, there is now a bottom bar with an app, subtitle, icon and buy button.
 When you click on the buy button, nothing will happen, because we don't have pay-now setup yet. We will get to it later. Let's continue. When you open the card you might see that something is missing, and you would be right. We are missing the description, so let's add it:
 
 ```
 <div class="description-page" app="alien">
    <div class="container">
-   <p class="description card-description" app="alien"></p>
+      <p class="description card-description" app="alien"></p>
+   </div>
 </div>
 ```
+
+_Note: The depiction will get inserted into the .description by calling appendDepiction()_
